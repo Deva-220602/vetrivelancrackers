@@ -1,3 +1,5 @@
+/* ===== SET YOUR CLIENT'S WHATSAPP NUMBER HERE (country code + number, digits only) e.g. "919876543210" ===== */
+const WHATSAPP_NUMBER="91XXXXXXXXXX";
 const P={a:"10 pcs · 1 box",b:"5 pcs · 1 box",c:"1 box",d:"1 packet",e:"1 pc",f:"3 pcs · 1 box",g:"10 pcs",h:"3 pcs"};
 const catalog=[
 ["Combo packs","Ready-made mixes for every celebration.",["Children's Combo Pack|1 combo","Adult Combo Pack|1 combo","Family Combo Pack|1 combo","Morning Combo Pack|1 combo","Night Combo Pack|1 combo"]],
@@ -29,6 +31,8 @@ const productGrid=$("products"),cartPanel=$("cart-panel"),overlay=$("overlay");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatPrice=a=>`₹${a.toLocaleString("en-IN")}`;
 const find=id=>products.find(p=>p.id===id);
+const IMAGES={"Chotta Bheem 5 Colour Fountain": "images/chotta-bheem-5-colour-fountain.webp", "7cm Electric Sparklers": "images/7cm-electric-sparklers.webp", "7cm Colour Sparklers": "images/7cm-colour-sparklers.webp", "10cm Colour Sparklers": "images/10cm-colour-sparklers.webp", "15cm Colour Sparklers": "images/15cm-colour-sparklers.webp", "30cm Electric Sparklers": "images/30cm-electric-sparklers.webp", "30cm Colour Sparklers": "images/30cm-colour-sparklers.webp", "30cm Green Sparklers": "images/30cm-green-sparklers.webp", "30cm Red Sparklers": "images/30cm-red-sparklers.webp", "50cm Electric Sparklers": "images/50cm-electric-sparklers.webp", "Flower Pots Big": "images/flower-pots-big.webp", "Flower Pots Special": "images/flower-pots-special.webp", "Flower Pots Ashoka": "images/flower-pots-ashoka.webp", "Flower Pots Colour Koti": "images/flower-pots-colour-koti.webp", "Ground Chakkar Big": "images/ground-chakkar-big.webp", "Ground Chakkar Special": "images/ground-chakkar-special.webp", "Ground Chakkar Deluxe": "images/ground-chakkar-deluxe.webp", "Spinner Special Plastic": "images/spinner-special-plastic.webp", "Spinner Deluxe Plastic": "images/spinner-deluxe-plastic.webp", "Wire Chakkar": "images/wire-chakkar.webp", "Tin Beer Fountain Crackling": "images/tin-beer-fountain-crackling.webp", "Bada Peacock": "images/bada-peacock.webp", "Tri Colour Fountain": "images/tri-colour-fountain.webp", "1½\" Twinkling Star Medium": "images/1half-twinkling-star-medium.webp", "4\" Twinkling Star Deluxe": "images/4-twinkling-star-deluxe.webp", "Mercury Torch / Ultra Pencil": "images/mercury-torch-ultra-pencil.webp", "Red Bijili (100 pcs)": "images/red-bijili-100-pcs.webp", "Stripped Bijili (100 pcs)": "images/stripped-bijili-100-pcs.webp", "2¾\" Kurivi Crackers": "images/23-4-kurivi-crackers.webp", "3½\" Medium Lakshmi": "images/3half-medium-lakshmi.webp", "4\" Lakshmi Crackers": "images/4-lakshmi-crackers.webp", "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "images/4-lakshmi-deluxe-joker-gold-lakshmi.webp", "5\" Lakshmi": "images/5-lakshmi.webp", "6\" Lakshmi": "images/6-lakshmi.webp", "Bullet Bomb": "images/bullet-bomb.webp", "Classic Bomb": "images/classic-bomb.webp", "Digital Bomb": "images/digital-bomb.webp", "¼ kg Paper Bomb": "images/quarter-kg-paper-bomb.webp", "½ kg Paper Bomb": "images/half-kg-paper-bomb.webp", "1 kg Paper Bomb": "images/1-kg-paper-bomb.webp", "Kit Kat / Tin Tin": "images/kit-kat-tin-tin.webp", "Jee Boom Baa": "images/jee-boom-baa.webp", "Dancing Bambaram / Spinner": "images/dancing-bambaram-spinner.webp", "Helicopter": "images/helicopter.webp", "Photo Flash": "images/photo-flash.webp", "Mega Siren": "images/mega-siren.webp", "Money Bank Large": "images/money-bank-large.webp", "Moon Light": "images/moon-light.webp", "Ganga Jamuna": "images/ganga-jamuna.webp", "4×4 Wheel": "images/4x4-wheel.webp", "Cylinder Smoke Bomb": "images/cylinder-smoke-bomb.webp", "Penta Sky Shots": "images/penta-sky-shots.webp", "2\" Aerial Fancy": "images/2-aerial-fancy.webp", "28 Giant": "images/28-giant.webp", "56 Giant": "images/56-giant.webp", "50 Deluxe": "images/50-deluxe.webp", "100 Deluxe": "images/100-deluxe.webp", "1,000 Wala Platinum": "images/1-000-wala-platinum.webp", "5,000 Wala Silver": "images/5-000-wala-silver.webp", "10,000 Wala Silver": "images/10-000-wala-silver.webp", "12 Shots Crackling (Rider)": "images/12-shots-crackling-rider.webp", "25 Shots Crackling (Rider)": "images/25-shots-crackling-rider.webp", "30 Shots Multicolour Branded": "images/30-shots-multicolour-branded.webp", "60 Shots Multicolour Branded": "images/60-shots-multicolour-branded.webp", "120 Shots Multicolour Branded": "images/120-shots-multicolour-branded.webp", "Colour Smoke (3 pcs)": "images/colour-smoke-3-pcs.webp", "Colour Smoke (5 pcs)": "images/colour-smoke-5-pcs.webp", "5,000 Digital Wala": "images/5-000-digital-wala.webp", "Roll Cap Box 10 in 1 with Deluxe Gun": "images/roll-cap-box-10-in-1-with-deluxe-gun.webp", "Ring Cap 10 + 1 Deluxe Revolver Gun": "images/ring-cap-10-1-deluxe-revolver-gun.webp", "Whistle Missiles": "images/whistle-missiles.webp"};
+products.forEach(p=>{if(IMAGES[p.name])p.img=IMAGES[p.name]});
 const ray=(cx,cy,r1,r2,n,col,w=2.5)=>Array.from({length:n},(_,i)=>{const a=Math.PI*2*i/n;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}).join("");
 const st=(x,y,r,col)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="${col}"/>`;
 const G="#f5cd4c",D="#2a2b26",BR="#7a5230";
@@ -60,15 +64,19 @@ function renderFilters(){$("filters").innerHTML=categories.map(c=>`<button class
 function renderProducts(){
 const q=$("search").value.trim().toLowerCase();
 const vis=products.filter(p=>(activeCategory==="All crackers"||p.category===activeCategory)&&`${p.name} ${p.kind} ${p.description}`.toLowerCase().includes(q));
-productGrid.innerHTML=vis.length?vis.map((p,i)=>`<article class="product-card" style="animation-delay:${Math.min(i,11)*50}ms">
-<div class="product-art" style="--art-bg:${p.art};--pack-a:${p.colors[0]};--pack-b:${p.colors[1]}"><span class="art-label">${p.badge}</span>${p.img?`<img class="art-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="art-svg" role="img" aria-label="Illustration of ${p.name}">${iconFor(p)}</div>`}<i class="spark-dot one"></i><i class="spark-dot two"></i><i class="spark-dot three"></i></div>
-<div class="product-info"><div class="product-kind">${p.kind}</div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.description}</p><div class="product-buy"><span class="price">${formatPrice(p.price)}</span><button class="add-button" type="button" data-add="${p.id}"><span aria-hidden="true">+</span> Add to bag</button></div></div></article>`).join(""):`<div class="empty-state">No crackers found. Try another search or category.</div>`}
+let html="",last=null,n=0;
+vis.forEach((p,i)=>{if(p.category!==last){last=p.category;n=0;html+=`<tr class="cat-row"><td colspan="6">${p.category}</td></tr>`}n++;
+html+=`<tr class="prow" style="animation-delay:${Math.min(i,14)*30}ms"><td class="c-no">${n}</td><td class="c-img"><div class="thumb" style="--art-bg:${p.art}">${p.img?`<img class="art-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="art-svg" role="img" aria-label="Illustration of ${p.name}">${iconFor(p)}</div>`}</div></td><td class="c-name">${p.name}</td><td class="c-content">${p.badge}</td><td class="c-price">${formatPrice(p.price)}</td><td class="c-add"><button class="add-button" type="button" data-add="${p.id}"><span aria-hidden="true">+</span> Add to bag</button></td></tr>`});
+productGrid.innerHTML=html||`<tr><td colspan="6" class="empty-state">No crackers found. Try another search or category.</td></tr>`}
 function renderCart(){
 const items=[...cart.entries()];
 const count=items.reduce((s,[,q])=>s+q,0);
 const total=items.reduce((s,[id,q])=>s+find(id).price*q,0);
 $("cart-count").textContent=count;$("cart-total").textContent=formatPrice(total);
-$("cart-items").innerHTML=items.length?items.map(([id,q])=>{const p=find(id);return `<div class="cart-row"><div><strong>${p.name}</strong><small>${formatPrice(p.price)} each</small><div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${q}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div><span class="cart-row-total">${formatPrice(p.price*q)}</span></div>`}).join(""):`<div class="cart-empty">Your bag is waiting for a little sparkle.<br>Add something lovely from the collection.</div>`}
+$("cart-items").innerHTML=items.length?items.map(([id,q])=>{const p=find(id);return `<div class="cart-row"><div><strong>${p.name}</strong><small>${formatPrice(p.price)} each</small><div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${q}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div><span class="cart-row-total">${formatPrice(p.price*q)}</span></div>`}).join(""):`<div class="cart-empty">Your bag is waiting for a little sparkle.<br>Add something lovely from the collection.</div>`;
+syncOrderUI(count,total)}
+function syncOrderUI(count,total){$("ob-items").textContent=count;$("ob-total").textContent=formatPrice(total);
+document.querySelectorAll("[data-qty]").forEach(i=>{const id=Number(i.dataset.qty),q=cart.get(id)||0;if(document.activeElement!==i)i.value=q;const l=document.querySelector(`[data-line="${id}"]`);if(l)l.textContent=formatPrice(find(id).price*q);i.closest(".product-card").classList.toggle("has-qty",q>0)})}
 function retrigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function setCartOpen(o){cartPanel.classList.toggle("open",o);overlay.classList.toggle("open",o);cartPanel.setAttribute("aria-hidden",String(!o));document.body.style.overflow=o?"hidden":"";if(o)$("close-cart").focus()}
 let toastTimer;
@@ -86,11 +94,14 @@ f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate
 /* ---------- Events ---------- */
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderFilters();renderProducts()});
 $("search").addEventListener("input",renderProducts);
+function setQty(id,n){n=Math.max(0,Math.min(999,Math.floor(n)||0));if(n>0)cart.set(id,n);else cart.delete(id);renderCart();retrigger($("cart-total-row"),"tick")}
 productGrid.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;
 const id=Number(b.dataset.add);cart.set(id,(cart.get(id)||0)+1);renderCart();
 const r=b.getBoundingClientRect();sparkleAt(r.left+r.width/2,r.top+r.height/2);flyToCart(b);
 b.classList.add("done");b.innerHTML="✓ Added";setTimeout(()=>{b.classList.remove("done");b.innerHTML='<span aria-hidden="true">+</span> Add to bag'},1100);
 retrigger($("cart-total-row"),"tick");showToast(`${find(id).name} added to your bag`)});
+$("ob-clear").addEventListener("click",()=>{if(!cart.size)return;cart.clear();renderCart();showToast("Your order has been cleared")});
+$("ob-share").addEventListener("click",()=>setCartOpen(true));
 $("cart-items").addEventListener("click",e=>{const b=e.target.closest("[data-quantity]");if(!b)return;
 const id=Number(b.dataset.quantity),n=(cart.get(id)||0)+Number(b.dataset.change);
 if(n>0)cart.set(id,n);else cart.delete(id);renderCart();retrigger($("cart-total-row"),"tick")});
@@ -98,13 +109,32 @@ $("open-cart").addEventListener("click",()=>setCartOpen(true));
 $("close-cart").addEventListener("click",()=>setCartOpen(false));
 overlay.addEventListener("click",()=>setCartOpen(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setCartOpen(false)});
-$("share-order").addEventListener("click",async()=>{
-if(!cart.size){showToast("Your bag is empty. Add a favourite first.");return}
-const lines=[...cart.entries()].map(([id,q])=>`${q} x ${find(id).name} - ${formatPrice(find(id).price*q)}`);
-const total=[...cart.entries()].reduce((s,[id,q])=>s+find(id).price*q,0);
-const text=`Vetrivelan Crackers order enquiry\n${lines.join("\n")}\nEstimated total: ${formatPrice(total)}\n\nPlease confirm availability and delivery details.`;
-try{if(navigator.share)await navigator.share({title:"Vetrivelan Crackers order",text});else{await navigator.clipboard.writeText(text);showToast("Order summary copied to clipboard")}}
-catch(err){if(err.name!=="AbortError")showToast("Unable to share right now. Please try again.")}});
+function buildOrderText(name,mobile,address){
+const entries=[...cart.entries()];
+const lines=entries.map(([id,q],i)=>`${i+1}. ${find(id).name} x ${q} = ${formatPrice(find(id).price*q)}`);
+const total=entries.reduce((s,[id,q])=>s+find(id).price*q,0),count=entries.reduce((s,[,q])=>s+q,0);
+return `*New Order - Vetrivelan Crackers*\n\n*Customer details*\nName: ${name}\nMobile: ${mobile}\nAddress: ${address}\n\n*Order list*\n${lines.join("\n")}\n\nTotal items: ${count}\n*Total amount: ${formatPrice(total)}*`}
+const setErr=(k,msg)=>{$("err-"+k).textContent=msg||"";$("cust-"+k).classList.toggle("bad",!!msg)};
+["name","mobile","address"].forEach(k=>$("cust-"+k).addEventListener("input",()=>setErr(k,"")));
+$("share-order").addEventListener("click",()=>{
+if(!cart.size){showToast("Your bag is empty. Add some crackers first.");return}
+const name=$("cust-name").value.trim(),address=$("cust-address").value.trim();
+const mobile=$("cust-mobile").value.replace(/[\s\-()]/g,"").replace(/^(\+?91|0)(?=\d{10}$)/,"");
+let first=null;
+if(name.length<2){setErr("name","Please enter your name.");first=first||"name"}
+if(!/^[6-9]\d{9}$/.test(mobile)){setErr("mobile","Enter a valid 10-digit mobile number.");first=first||"mobile"}
+if(address.length<10){setErr("address","Please enter your full delivery address.");first=first||"address"}
+if(first){$("cust-"+first).focus();return}
+const num=String(WHATSAPP_NUMBER).replace(/\D/g,"");
+if(num.length<10||/X/i.test(String(WHATSAPP_NUMBER))){showToast("The shop's WhatsApp number is not set yet.");return}
+const url=`https://wa.me/${num}?text=${encodeURIComponent(buildOrderText(name,"+91 "+mobile,address))}`;
+const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+showToast("Opening WhatsApp. Press Send there to place your order.")});
+/* photo zoom */
+const lb=$("lightbox");
+productGrid.addEventListener("click",e=>{const im=e.target.closest(".thumb img");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("p").textContent=im.alt;lb.classList.add("open")});
+lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
 
 /* ---------- Scroll effects ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
@@ -113,7 +143,7 @@ addEventListener("scroll",()=>{const h=document.documentElement;
 $("progress").style.transform=`scaleX(${scrollY/Math.max(1,h.scrollHeight-innerHeight)})`;
 $("header").classList.toggle("scrolled",scrollY>30)},{passive:true});
 /* 3D tilt on product cards (pointer devices only) */
-if(!reduce&&matchMedia("(hover:hover)").matches){
+if(false){
 productGrid.addEventListener("pointermove",e=>{const c=e.target.closest(".product-card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
 productGrid.addEventListener("pointerout",e=>{const c=e.target.closest(".product-card");if(c)c.style.transform=""})}
 

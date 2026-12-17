@@ -31,11 +31,12 @@
 <main>
 <section class="shop-section" id="shop" aria-labelledby="shop-title">
 <div class="section-top reveal">
-<div><div class="section-kicker">The Vetrivelan collection</div><h2 id="shop-title">Pick your kind of sparkle</h2><p class="section-caption">Every cracker in our shop is just ₹100. Pick your favourites and build your order.</p></div>
+<div><div class="section-kicker">The Vetrivelan collection</div><h2 id="shop-title">Pick your kind of sparkle</h2><p class="section-caption">Every cracker in our shop is just ₹100. Every cracker is just ₹100. Tap Add to bag, then share your order.</p></div>
 <label class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="search" type="search" placeholder="Find a favourite..." aria-label="Search crackers"></label>
 </div>
 <div class="filters reveal" id="filters" aria-label="Filter products"></div>
-<div class="product-grid" id="products" aria-live="polite"></div>
+<div class="order-bar" id="order-bar"><div class="ob-stats"><span>Items: <b id="ob-items">0</b></span><span>Total: <b id="ob-total">₹0</b></span></div><div class="ob-actions"><button class="ob-clear" id="ob-clear" type="button">🗑 Clear all</button><button class="ob-share" id="ob-share" type="button">Send order</button></div></div>
+<div class="table-wrap"><table class="crackers-table"><thead><tr><th class="c-no">S.No</th><th>Image</th><th>Product Name</th><th>Content</th><th>Amount</th><th>Add to bag</th></tr></thead><tbody id="products" aria-live="polite"></tbody></table></div>
 </section>
 <section class="band" id="about" aria-labelledby="about-title">
 <div class="band-head reveal"><div class="section-kicker">Why Vetrivelan</div><h2 id="about-title">Made for moments worth celebrating</h2><p class="section-caption">From the first sparkle to the grand finale, we keep it bright, simple and safe.</p></div>
@@ -90,8 +91,13 @@
 <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
 <div class="cart-head"><h2 id="cart-title">Your celebration bag</h2><button class="icon-button" id="close-cart" type="button" aria-label="Close shopping cart">&#215;</button></div>
 <div class="cart-items" id="cart-items"></div>
-<div class="cart-bottom"><div class="cart-total" id="cart-total-row"><span>Estimated total</span><span id="cart-total">₹0</span></div><button class="share-button" id="share-order" type="button">Share your order</button><p class="share-note">Share the list to confirm availability and delivery details with the seller.</p></div>
+<div class="cart-bottom"><div class="cart-total" id="cart-total-row"><span>Estimated total</span><span id="cart-total">₹0</span></div><div class="order-form"><div class="of-title">Your details</div>
+<label>Your name<input id="cust-name" type="text" autocomplete="name" placeholder="Full name"></label><small class="err" id="err-name"></small>
+<label>Mobile number<input id="cust-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"></label><small class="err" id="err-mobile"></small>
+<label>Delivery address<textarea id="cust-address" rows="3" autocomplete="street-address" placeholder="House no, street, area, town, district, pincode"></textarea></label><small class="err" id="err-address"></small></div>
+<button class="share-button" id="share-order" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .500l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.600-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.700-.100 1.300z"/></svg> Send order on WhatsApp</button><p class="share-note">Your order list, total and details open in WhatsApp. Press Send there to place the order.</p></div>
 </aside>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Product photo"><img alt=""><p></p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
