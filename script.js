@@ -1,5 +1,5 @@
 /* ===== SET YOUR CLIENT'S WHATSAPP NUMBER HERE (country code + number, digits only) e.g. "919876543210" ===== */
-const WHATSAPP_NUMBER="91XXXXXXXXXX";
+const WHATSAPP_NUMBER="919345380071";
 const P={a:"10 pcs · 1 box",b:"5 pcs · 1 box",c:"1 box",d:"1 packet",e:"1 pc",f:"3 pcs · 1 box",g:"10 pcs",h:"3 pcs"};
 const catalog=[
 ["Combo packs","Ready-made mixes for every celebration.",["Children's Combo Pack|1 combo","Adult Combo Pack|1 combo","Family Combo Pack|1 combo","Morning Combo Pack|1 combo","Night Combo Pack|1 combo"]],
