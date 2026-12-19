@@ -31,12 +31,12 @@
 <main>
 <section class="shop-section" id="shop" aria-labelledby="shop-title">
 <div class="section-top reveal">
-<div><div class="section-kicker">The Vetrivelan collection</div><h2 id="shop-title">Pick your kind of sparkle</h2><p class="section-caption">Every cracker in our shop is just ₹100. Every cracker is just ₹100. Tap Add to bag, then share your order.</p></div>
+<div><div class="section-kicker">The Vetrivelan collection</div><h2 id="shop-title">Pick your kind of sparkle</h2><p class="section-caption">Every cracker in our shop is just ₹100. Use + and − to choose how many you need, then send your order.</p></div>
 <label class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="search" type="search" placeholder="Find a favourite..." aria-label="Search crackers"></label>
 </div>
 <div class="filters reveal" id="filters" aria-label="Filter products"></div>
 <div class="order-bar" id="order-bar"><div class="ob-stats"><span>Items: <b id="ob-items">0</b></span><span>Total: <b id="ob-total">₹0</b></span></div><div class="ob-actions"><button class="ob-clear" id="ob-clear" type="button">🗑 Clear all</button><button class="ob-share" id="ob-share" type="button">Send order</button></div></div>
-<div class="table-wrap"><table class="crackers-table"><thead><tr><th class="c-no">S.No</th><th>Image</th><th>Product Name</th><th>Content</th><th>Amount</th><th>Add to bag</th></tr></thead><tbody id="products" aria-live="polite"></tbody></table></div>
+<div class="table-wrap"><table class="crackers-table"><thead><tr><th class="c-no">S.No</th><th>Image</th><th>Product Name</th><th>Content</th><th>Amount</th><th>Quantity</th></tr></thead><tbody id="products" aria-live="polite"></tbody></table></div>
 </section>
 <section class="band" id="about" aria-labelledby="about-title">
 <div class="band-head reveal"><div class="section-kicker">Why Vetrivelan</div><h2 id="about-title">Made for moments worth celebrating</h2><p class="section-caption">From the first sparkle to the grand finale, we keep it bright, simple and safe.</p></div>
@@ -49,9 +49,9 @@
 <section class="band" id="how" aria-labelledby="how-title">
 <div class="band-head reveal"><div class="section-kicker">Simple ordering</div><h2 id="how-title">Three easy steps</h2></div>
 <ol class="steps">
-<li class="step reveal"><span class="step-no">1</span><h3>Pick your favourites</h3><p>Browse the collection and tap Add to bag on everything you like.</p></li>
+<li class="step reveal"><span class="step-no">1</span><h3>Pick your favourites</h3><p>Browse the collection and use the + button to add the crackers you like.</p></li>
 <li class="step reveal" style="transition-delay:.15s"><span class="step-no">2</span><h3>Review your bag</h3><p>Adjust quantities and check your estimated total at any time.</p></li>
-<li class="step reveal" style="transition-delay:.3s"><span class="step-no">3</span><h3>Share your order</h3><p>Send the list to us to confirm availability, delivery and the final price.</p></li>
+<li class="step reveal" style="transition-delay:.3s"><span class="step-no">3</span><h3>Send your order</h3><p>Send the list to us to confirm availability, delivery and the final price.</p></li>
 </ol></section>
 <section class="delivery" id="delivery" aria-labelledby="delivery-title">
 <div class="dl-content">
@@ -68,7 +68,7 @@
 <section class="band" id="faq" aria-labelledby="faq-title">
 <div class="band-head reveal"><div class="section-kicker">Good to know</div><h2 id="faq-title">Questions, answered</h2></div>
 <div class="faq reveal">
-<details><summary>How do I place an order?</summary><p>Add your favourites to the bag, open it, and tap Share your order. Send us the list and we will confirm everything with you.</p></details>
+<details><summary>How do I place an order?</summary><p>Use + and − to choose your quantities, open the bag, enter your name, mobile number and address, then tap Send order on WhatsApp.</p></details>
 <details><summary>Are the prices final?</summary><p>The total shown is an estimate. Availability and the final amount are confirmed when you share your order.</p></details>
 <details><summary>Can I get a custom gift pack?</summary><p>Tell us what you have in mind when you share your order and we will help you put it together.</p></details>
 <details><summary>Do you deliver?</summary><p>Share your order and we will confirm delivery details for your area.</p></details>
@@ -98,6 +98,15 @@
 <button class="share-button" id="share-order" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .500l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.600-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.700-.100 1.300z"/></svg> Send order on WhatsApp</button><p class="share-note">Your order list, total and details open in WhatsApp. Press Send there to place the order.</p></div>
 </aside>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Product photo"><img alt=""><p></p></div>
+<div class="bg-picker" id="bg-picker"><button class="bg-toggle" id="bg-toggle" type="button" aria-expanded="false" aria-controls="bg-menu"><span aria-hidden="true">🎨</span> <span class="bg-label">Background</span></button>
+<div class="bg-menu" id="bg-menu" hidden>
+<button class="bg-opt" type="button" data-theme="fireworks" aria-pressed="true"><i class="sw sw-fireworks"></i>Fireworks night</button>
+<button class="bg-opt" type="button" data-theme="classic" aria-pressed="true"><i class="sw sw-classic"></i>Festive cream</button>
+<button class="bg-opt" type="button" data-theme="glow" aria-pressed="false"><i class="sw sw-glow"></i>Diwali glow</button>
+<button class="bg-opt" type="button" data-theme="sky" aria-pressed="false"><i class="sw sw-sky"></i>Festive sky</button>
+<button class="bg-opt" type="button" data-theme="night" aria-pressed="false"><i class="sw sw-night"></i>Night sky</button>
+<button class="bg-opt" type="button" data-theme="royal" aria-pressed="false"><i class="sw sw-royal"></i>Royal maroon</button>
+</div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>

@@ -31,78 +31,7 @@ const productGrid=$("products"),cartPanel=$("cart-panel"),overlay=$("overlay");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatPrice=a=>`₹${a.toLocaleString("en-IN")}`;
 const find=id=>products.find(p=>p.id===id);
-const IMAGES = {
-  "7cm Electric Sparklers": "7cm.electric.sparkles.png",
-  "7cm Colour Sparklers": "7cm coloui sparkles_.png",
-  "10cm Colour Sparklers": "10cm colour sparkles .png",
-  "15cm Colour Sparklers": "15cm colour sparkles_.jpg",
-  "30cm Electric Sparklers": "30cm electric sparkles_.jpg",
-  "30cm Colour Sparklers": "30cm colour sparkles_.jpg",
-  "30cm Green Sparklers": "30cm green sparkles_.jpg",
-  "30cm Red Sparklers": "30cm red sparkles_.png",
-  "50cm Electric Sparklers": "50cm electric sparkles.png",
-  "Flower Pots Big": "flower pot big_.jpg",
-  "Flower Pots Special": "flower pot special_.png",
-  "Flower Pots Ashoka": "flower pot ashoka_.png",
-  "Flower Pots Colour Koti": "flower pot colour koti_.png",
-  "Ground Chakkar Big": "chakkar big.png",
-  "Ground Chakkar Deluxe": "ground chakkar deluxe.png",
-  "Spinner Special Plastic": "spinner plastic special_.png",
-  "Spinner Deluxe Plastic": "Spinner (plastic) deluxe_.jpg",
-  "Wire Chakkar": "wire chakkar.png",
-  "Tin Beer Fountain Crackling": "tinbeer fountain_.png",
-  "Bada Peacock": "bada peacock.png",
-  "Tri Colour Fountain": "tricolour fountain_.png",
-  "1½\" Twinkling Star Medium": "twinkling star.png",
-  "4\" Twinkling Star Deluxe": "twinkling star deluxe.png",
-  "Mercury Torch / Ultra Pencil": "ultra pencil .jpg",
-  "Red Bijili (100 pcs)": "bijili red 100pcs_.png",
-  "Stripped Bijili (100 pcs)": "stripped bijili 100pcs_.png",
-  "2¾\" Kurivi Crackers": "2 3_4 kuruvi.png",
-  "3½\" Medium Lakshmi": "3 1_2_lakshmi.jpg",
-  "4\" Lakshmi Crackers": "4lakshmi_.jpg",
-  "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "4lakshmi deluxe_.jpg",
-  "5\" Lakshmi": "5lakshmi _ lion_.jpg",
-  "6\" Lakshmi": "6_ lakshmi _ arabian archer_.jpg",
-  "Bullet Bomb": "Hydro bomb.jpg bullet bomb replace_.jpg", // Replace with exact full filename
-  "Classic Bomb": "Classic bomb_.jpg",
-  "Digital Bomb": "Digital bomb_.jpg",
-  "¼ kg Paper Bomb": "1-4kg paper bomb.jpg",
-  "½ kg Paper Bomb": "1-2 paper bomb.jpg",
-  "1 kg Paper Bomb": "1kg paper bomb.webp",
-  "Kit Kat / Tin Tin": "kitkat.jpg",
-  "Jee Boom Baa": "JEE BOOM BAA.jpg",
-  "Dancing Bambaram / Spinner": "bambaram spinner_.png",
-  "Helicopter": "drone, helicopter_.png",
-  "Photo Flash": "photo flash.jpg",
-  "Mega Siren": "mega siren_.png",
-  "Money Bank Large": "money bank large_.png",
-  "Gold Coin": "gold rain.png",
-  "Moon Light": "moon light.png",
-  "Ganga Jamuna": "Ganga jamuna_.jpg",
-  "4×4 Wheel": "4x4 wheel.png",
-  "Cylinder Smoke Bomb": "cylinder smoke bomb.jpg",
-  "2\" Aerial Fancy": "2inch 3pcs ariel sky shots_.png",
-  "28 Giant": "28gaint_.jpg",
-  "56 Giant": "56gaint_.jpg",
-  "50 Deluxe": "56deluxe_.jpg",
-  "100 Deluxe": "100 Deluxe.jpg",
-  "1,000 Wala Platinum": "1000wala (platinum).jpg",
-  "5,000 Wala Silver": "5k wala (silver).jpg",
-  "10,000 Wala Silver": "10k wala (silver).jpg",
-  "12 Shots Crackling (Rider)": "12shots crackling_.jpg",
-  "25 Shots Crackling (Rider)": "25shots crackling_.png",
-  "30 Shots Multicolour Branded": "30shots multi colour branded_.jpg",
-  "60 Shots Multicolour Branded": "60shots mulitcolour_.png",
-  "120 Shots Multicolour Branded": "120shots multi colour branded_.jpg",
-  "Colour Smoke (3 pcs)": "Colour smoke 3pcs_.jpg",
-  "Colour Smoke (5 pcs)": "Colour smoke.5pcs_", // Add its file extension (.jpg or .png)
-  "5,000 Digital Wala": "5k digital lar.png",
-  "Roll Cap Box 10 in 1 with Deluxe Gun": "10roll cap pkt with delux gun_.png",
-  "Ring Cap 10 + 1 Deluxe Revolver Gun": "10 Ringcap pkts with revolver gun_.png", // Replace with exact full filename
-  "Whistle Missiles": "(Missile gun combo) 1missile pkt 5ringcap 1gun_.png" // Replace with exact full filename
-};
-
+const IMAGES={"Chotta Bheem 5 Colour Fountain": "images/chotta-bheem-5-colour-fountain.webp", "7cm Electric Sparklers": "images/7cm-electric-sparklers.webp", "7cm Colour Sparklers": "images/7cm-colour-sparklers.webp", "10cm Colour Sparklers": "images/10cm-colour-sparklers.webp", "15cm Colour Sparklers": "images/15cm-colour-sparklers.webp", "30cm Electric Sparklers": "images/30cm-electric-sparklers.webp", "30cm Colour Sparklers": "images/30cm-colour-sparklers.webp", "30cm Green Sparklers": "images/30cm-green-sparklers.webp", "30cm Red Sparklers": "images/30cm-red-sparklers.webp", "50cm Electric Sparklers": "images/50cm-electric-sparklers.webp", "Flower Pots Big": "images/flower-pots-big.webp", "Flower Pots Special": "images/flower-pots-special.webp", "Flower Pots Ashoka": "images/flower-pots-ashoka.webp", "Flower Pots Colour Koti": "images/flower-pots-colour-koti.webp", "Ground Chakkar Big": "images/ground-chakkar-big.webp", "Ground Chakkar Special": "images/ground-chakkar-special.webp", "Ground Chakkar Deluxe": "images/ground-chakkar-deluxe.webp", "Spinner Special Plastic": "images/spinner-special-plastic.webp", "Spinner Deluxe Plastic": "images/spinner-deluxe-plastic.webp", "Wire Chakkar": "images/wire-chakkar.webp", "Tin Beer Fountain Crackling": "images/tin-beer-fountain-crackling.webp", "Bada Peacock": "images/bada-peacock.webp", "Tri Colour Fountain": "images/tri-colour-fountain.webp", "1½\" Twinkling Star Medium": "images/1half-twinkling-star-medium.webp", "4\" Twinkling Star Deluxe": "images/4-twinkling-star-deluxe.webp", "Mercury Torch / Ultra Pencil": "images/mercury-torch-ultra-pencil.webp", "Red Bijili (100 pcs)": "images/red-bijili-100-pcs.webp", "Stripped Bijili (100 pcs)": "images/stripped-bijili-100-pcs.webp", "2¾\" Kurivi Crackers": "images/23-4-kurivi-crackers.webp", "3½\" Medium Lakshmi": "images/3half-medium-lakshmi.webp", "4\" Lakshmi Crackers": "images/4-lakshmi-crackers.webp", "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "images/4-lakshmi-deluxe-joker-gold-lakshmi.webp", "5\" Lakshmi": "images/5-lakshmi.webp", "6\" Lakshmi": "images/6-lakshmi.webp", "Bullet Bomb": "images/bullet-bomb.webp", "Classic Bomb": "images/classic-bomb.webp", "Digital Bomb": "images/digital-bomb.webp", "¼ kg Paper Bomb": "images/quarter-kg-paper-bomb.webp", "½ kg Paper Bomb": "images/half-kg-paper-bomb.webp", "1 kg Paper Bomb": "images/1-kg-paper-bomb.webp", "Kit Kat / Tin Tin": "images/kit-kat-tin-tin.webp", "Jee Boom Baa": "images/jee-boom-baa.webp", "Dancing Bambaram / Spinner": "images/dancing-bambaram-spinner.webp", "Helicopter": "images/helicopter.webp", "Photo Flash": "images/photo-flash.webp", "Mega Siren": "images/mega-siren.webp", "Money Bank Large": "images/money-bank-large.webp", "Moon Light": "images/moon-light.webp", "Ganga Jamuna": "images/ganga-jamuna.webp", "4×4 Wheel": "images/4x4-wheel.webp", "Cylinder Smoke Bomb": "images/cylinder-smoke-bomb.webp", "Penta Sky Shots": "images/penta-sky-shots.webp", "2\" Aerial Fancy": "images/2-aerial-fancy.webp", "28 Giant": "images/28-giant.webp", "56 Giant": "images/56-giant.webp", "50 Deluxe": "images/50-deluxe.webp", "100 Deluxe": "images/100-deluxe.webp", "1,000 Wala Platinum": "images/1-000-wala-platinum.webp", "5,000 Wala Silver": "images/5-000-wala-silver.webp", "10,000 Wala Silver": "images/10-000-wala-silver.webp", "12 Shots Crackling (Rider)": "images/12-shots-crackling-rider.webp", "25 Shots Crackling (Rider)": "images/25-shots-crackling-rider.webp", "30 Shots Multicolour Branded": "images/30-shots-multicolour-branded.webp", "60 Shots Multicolour Branded": "images/60-shots-multicolour-branded.webp", "120 Shots Multicolour Branded": "images/120-shots-multicolour-branded.webp", "Colour Smoke (3 pcs)": "images/colour-smoke-3-pcs.webp", "Colour Smoke (5 pcs)": "images/colour-smoke-5-pcs.webp", "5,000 Digital Wala": "images/5-000-digital-wala.webp", "Roll Cap Box 10 in 1 with Deluxe Gun": "images/roll-cap-box-10-in-1-with-deluxe-gun.webp", "Ring Cap 10 + 1 Deluxe Revolver Gun": "images/ring-cap-10-1-deluxe-revolver-gun.webp", "Whistle Missiles": "images/whistle-missiles.webp"};
 products.forEach(p=>{if(IMAGES[p.name])p.img=IMAGES[p.name]});
 const ray=(cx,cy,r1,r2,n,col,w=2.5)=>Array.from({length:n},(_,i)=>{const a=Math.PI*2*i/n;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}).join("");
 const st=(x,y,r,col)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="${col}"/>`;
@@ -137,7 +66,7 @@ const q=$("search").value.trim().toLowerCase();
 const vis=products.filter(p=>(activeCategory==="All crackers"||p.category===activeCategory)&&`${p.name} ${p.kind} ${p.description}`.toLowerCase().includes(q));
 let html="",last=null,n=0;
 vis.forEach((p,i)=>{if(p.category!==last){last=p.category;n=0;html+=`<tr class="cat-row"><td colspan="6">${p.category}</td></tr>`}n++;
-html+=`<tr class="prow" style="animation-delay:${Math.min(i,14)*30}ms"><td class="c-no">${n}</td><td class="c-img"><div class="thumb" style="--art-bg:${p.art}">${p.img?`<img class="art-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="art-svg" role="img" aria-label="Illustration of ${p.name}">${iconFor(p)}</div>`}</div></td><td class="c-name">${p.name}</td><td class="c-content">${p.badge}</td><td class="c-price">${formatPrice(p.price)}</td><td class="c-add"><button class="add-button" type="button" data-add="${p.id}"><span aria-hidden="true">+</span> Add to bag</button></td></tr>`});
+html+=`<tr class="prow${(cart.get(p.id)||0)>0?" has-qty":""}" style="animation-delay:${Math.min(i,14)*30}ms"><td class="c-no">${n}</td><td class="c-img"><div class="thumb" style="--art-bg:${p.art}">${p.img?`<img class="art-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="art-svg" role="img" aria-label="Illustration of ${p.name}">${iconFor(p)}</div>`}</div></td><td class="c-name">${p.name}</td><td class="c-content">${p.badge}</td><td class="c-price">${formatPrice(p.price)}</td><td class="c-add"><div class="qty-box"><button type="button" data-step="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button><input type="number" min="0" max="999" inputmode="numeric" value="${cart.get(p.id)||0}" data-qty="${p.id}" aria-label="Quantity of ${p.name}"><button type="button" data-step="1" data-id="${p.id}" aria-label="Add one ${p.name}">+</button></div></td></tr>`});
 productGrid.innerHTML=html||`<tr><td colspan="6" class="empty-state">No crackers found. Try another search or category.</td></tr>`}
 function renderCart(){
 const items=[...cart.entries()];
@@ -147,7 +76,7 @@ $("cart-count").textContent=count;$("cart-total").textContent=formatPrice(total)
 $("cart-items").innerHTML=items.length?items.map(([id,q])=>{const p=find(id);return `<div class="cart-row"><div><strong>${p.name}</strong><small>${formatPrice(p.price)} each</small><div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${q}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div><span class="cart-row-total">${formatPrice(p.price*q)}</span></div>`}).join(""):`<div class="cart-empty">Your bag is waiting for a little sparkle.<br>Add something lovely from the collection.</div>`;
 syncOrderUI(count,total)}
 function syncOrderUI(count,total){$("ob-items").textContent=count;$("ob-total").textContent=formatPrice(total);
-document.querySelectorAll("[data-qty]").forEach(i=>{const id=Number(i.dataset.qty),q=cart.get(id)||0;if(document.activeElement!==i)i.value=q;const l=document.querySelector(`[data-line="${id}"]`);if(l)l.textContent=formatPrice(find(id).price*q);i.closest(".product-card").classList.toggle("has-qty",q>0)})}
+document.querySelectorAll("[data-qty]").forEach(i=>{const id=Number(i.dataset.qty),q=cart.get(id)||0;if(document.activeElement!==i)i.value=q;const l=document.querySelector(`[data-line="${id}"]`);if(l)l.textContent=formatPrice(find(id).price*q);{const rw=i.closest(".prow");if(rw)rw.classList.toggle("has-qty",q>0)}})}
 function retrigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function setCartOpen(o){cartPanel.classList.toggle("open",o);overlay.classList.toggle("open",o);cartPanel.setAttribute("aria-hidden",String(!o));document.body.style.overflow=o?"hidden":"";if(o)$("close-cart").focus()}
 let toastTimer;
@@ -166,11 +95,13 @@ f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderFilters();renderProducts()});
 $("search").addEventListener("input",renderProducts);
 function setQty(id,n){n=Math.max(0,Math.min(999,Math.floor(n)||0));if(n>0)cart.set(id,n);else cart.delete(id);renderCart();retrigger($("cart-total-row"),"tick")}
-productGrid.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;
-const id=Number(b.dataset.add);cart.set(id,(cart.get(id)||0)+1);renderCart();
-const r=b.getBoundingClientRect();sparkleAt(r.left+r.width/2,r.top+r.height/2);flyToCart(b);
-b.classList.add("done");b.innerHTML="✓ Added";setTimeout(()=>{b.classList.remove("done");b.innerHTML='<span aria-hidden="true">+</span> Add to bag'},1100);
-retrigger($("cart-total-row"),"tick");showToast(`${find(id).name} added to your bag`)});
+productGrid.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b)return;
+const id=Number(b.dataset.id),step=Number(b.dataset.step),cur=cart.get(id)||0;
+if(step<0&&cur===0)return;
+setQty(id,cur+step);
+if(step>0){const r=b.getBoundingClientRect();sparkleAt(r.left+r.width/2,r.top+r.height/2);flyToCart(b);showToast(`${find(id).name} added to your bag`)}});
+productGrid.addEventListener("input",e=>{const i=e.target.closest("[data-qty]");if(!i)return;setQty(Number(i.dataset.qty),parseInt(i.value,10))});
+productGrid.addEventListener("change",e=>{const i=e.target.closest("[data-qty]");if(i)i.value=cart.get(Number(i.dataset.qty))||0});
 $("ob-clear").addEventListener("click",()=>{if(!cart.size)return;cart.clear();renderCart();showToast("Your order has been cleared")});
 $("ob-share").addEventListener("click",()=>setCartOpen(true));
 $("cart-items").addEventListener("click",e=>{const b=e.target.closest("[data-quantity]");if(!b)return;
@@ -223,6 +154,17 @@ renderFilters();renderProducts();renderCart();
 (function(){const d=$("delivery");
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){d.classList.add("go");o.disconnect()}},{threshold:.35}).observe(d);
 $("dl-replay").addEventListener("click",()=>{d.classList.remove("go");void d.offsetWidth;d.classList.add("go")})})();
+/* background themes */
+(function(){const root=document.documentElement,btn=$("bg-toggle"),menu=$("bg-menu");
+const TONE={fireworks:"dark",classic:"light",glow:"light",sky:"light",night:"dark",royal:"dark"};
+function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
+function apply(t){if(!TONE[t])t="fireworks";root.dataset.theme=t;root.dataset.tone=TONE[t];menu.querySelectorAll(".bg-opt").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t)))}
+let saved="fireworks";try{saved=localStorage.getItem("vc-bg")||"fireworks"}catch(e){}
+apply(saved);
+btn.addEventListener("click",()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))});
+menu.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(!b)return;apply(b.dataset.theme);try{localStorage.setItem("vc-bg",b.dataset.theme)}catch(e){}close()});
+document.addEventListener("click",e=>{if(!e.target.closest("#bg-picker"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();
 /* splash: logo reveal, then circle-wipe into the landing page */
 (function(){const s=$("splash");let done=false;scrollTo(0,0);
 function end(){if(done)return;done=true;s.classList.add("out");
