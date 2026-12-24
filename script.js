@@ -1,5 +1,5 @@
 /* ===== SET YOUR CLIENT'S WHATSAPP NUMBER HERE (country code + number, digits only) e.g. "919876543210" ===== */
-const WHATSAPP_NUMBER="919345380071";
+const WHATSAPP_NUMBER="918015141504";
 const P={a:"10 pcs · 1 box",b:"5 pcs · 1 box",c:"1 box",d:"1 packet",e:"1 pc",f:"3 pcs · 1 box",g:"10 pcs",h:"3 pcs"};
 const catalog=[
 ["Combo packs","Ready-made mixes for every celebration.",["Children's Combo Pack|1 combo","Adult Combo Pack|1 combo","Family Combo Pack|1 combo","Morning Combo Pack|1 combo","Night Combo Pack|1 combo"]],
@@ -12,7 +12,7 @@ const catalog=[
 ["Bijili vedi","Classic red crackers for a good sound.",["Red Bijili (50 pcs)|d","Red Bijili (100 pcs)|d","Stripped Bijili (100 pcs)|d"]],
 ["One sound crackers","The traditional Lakshmi favourites.",["2¾\" Kurivi Crackers|d","3½\" Medium Lakshmi|d","4\" Lakshmi Crackers|d","4\" Lakshmi Deluxe / Joker / Gold Lakshmi|d","5\" Lakshmi|d","6\" Lakshmi|d"]],
 ["Bombs","Big, bold and loud. Light with care.",["Bullet Bomb|c","King of King Bomb|c","Classic Bomb|c","Agni Bomb|c","Digital Bomb|c","¼ kg Paper Bomb|c","½ kg Paper Bomb|c","1 kg Paper Bomb|c"]],
-["Children special novelties","Playful surprises just for the little ones.",["Magic / Electric Stone|g","Kit Kat / Tin Tin|a","Snake Tablet|a","Jee Boom Baa|a","Dancing Bambaram / Spinner|a","Helicopter|b","Butterfly|a","Photo Flash|b","Mega Siren|f","Money Bank Small|e","Money Bank Large|2 pcs · 1 box","Gold Rain|b","Moon Light|b","Ganga Jamuna|b","4×4 Wheel|b","Cylinder Smoke Bomb|e"]],
+["Children special novelties","Playful surprises just for the little ones.",["Magic / Electric Stone|g","Kit Kat / Tin Tin|a","Snake Tablet|a","Jee Boom Baa|a","Dancing Bambaram / Spinner|a","Helicopter|b","Butterfly|a","Photo Flash|b","Mega Siren|f","Money Bank Small|e","Money Bank Large|2 pcs · 1 box","Gold Coin|b","Moon Light|b","Ganga Jamuna|b","4×4 Wheel|b","Cylinder Smoke Bomb|e"]],
 ["Aerial fancy shots","Colour that lights up the whole sky.",["Chotta Fancy|c","Sky Force|b","Penta Sky Shots|b","2\" Aerial Fancy (5 varieties)|c","2\" Aerial Fancy|h","3½\" Aerial Fancy (10 varieties)|c","3½\" Niagara Falls|c","4\" Aerial Fancy (10 varieties)|c"]],
 ["Garland / Lar","Long strings for a grand, continuous cracker.",["28 Giant|d","56 Giant|d","50 Deluxe|d","100 Deluxe|d","300 Wala|c","1,000 Wala Silver|c","1,000 Wala Platinum|c","5,000 Wala Silver|c","5,000 Wala Platinum|c","10,000 Wala Silver|c","10,000 Wala Platinum|c"]],
 ["Multicolour shots","Branded multi-shot boxes for the big finale.",["12 Shots Crackling (Rider)|c","25 Shots Crackling (Rider)|c","30 Shots Multicolour Branded|c","60 Shots Multicolour Branded|c","120 Shots Multicolour Branded|c","240 Shots Multicolour Branded|c"]],
@@ -77,7 +77,7 @@ const IMAGES = {
   "Photo Flash": "photo flash.jpg",
   "Mega Siren": "mega siren_.png",
   "Money Bank Large": "money bank large_.png",
-  "Gold Rain": "gold rain.png_",
+  "Gold Rain": "gold rain.png",
   "Moon Light": "moon light.png",
   "Ganga Jamuna": "Ganga jamuna_.jpg",
   "4×4 Wheel": "4×4 Wheel.png",
@@ -205,7 +205,7 @@ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener
 showToast("Opening WhatsApp. Press Send there to place your order.")});
 /* photo zoom */
 const lb=$("lightbox");
-productGrid.addEventListener("click",e=>{const im=e.target.closest(".thumb img");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("p").textContent=im.alt;lb.classList.add("open")});
+productGrid.addEventListener("click",e=>{const im=e.target.closest(".thumb img,img.qr");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("p").textContent=im.alt;lb.classList.add("open")});
 lb.addEventListener("click",()=>lb.classList.remove("open"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
 
@@ -225,17 +225,6 @@ renderFilters();renderProducts();renderCart();
 (function(){const d=$("delivery");
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){d.classList.add("go");o.disconnect()}},{threshold:.35}).observe(d);
 $("dl-replay").addEventListener("click",()=>{d.classList.remove("go");void d.offsetWidth;d.classList.add("go")})})();
-/* background themes */
-(function(){const root=document.documentElement,btn=$("bg-toggle"),menu=$("bg-menu");
-const TONE={fireworks:"dark",classic:"light",glow:"light",sky:"light",night:"dark",royal:"dark"};
-function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
-function apply(t){if(!TONE[t])t="fireworks";root.dataset.theme=t;root.dataset.tone=TONE[t];menu.querySelectorAll(".bg-opt").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t)))}
-let saved="fireworks";try{saved=localStorage.getItem("vc-bg")||"fireworks"}catch(e){}
-apply(saved);
-btn.addEventListener("click",()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))});
-menu.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(!b)return;apply(b.dataset.theme);try{localStorage.setItem("vc-bg",b.dataset.theme)}catch(e){}close()});
-document.addEventListener("click",e=>{if(!e.target.closest("#bg-picker"))close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();
 /* splash: logo reveal, then circle-wipe into the landing page */
 (function(){const s=$("splash");let done=false;scrollTo(0,0);
 function end(){if(done)return;done=true;s.classList.add("out");
