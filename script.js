@@ -42,7 +42,7 @@ const IMAGES = {
   "30cm Green Sparklers": "30cm green sparkles_.jpg",
   "30cm Red Sparklers": "30cm red sparkles_.png",
   "50cm Electric Sparklers": "50cm electric sparkles.png",
-  "Flower Pots Big": "flower pot big_.jpg",
+  "Flower Pots Big": "Flower pot big_.jpg",
   "Flower Pots Special": "flower pot special_.png",
   "Flower Pots Ashoka": "flower pot ashoka_.png",
   "Flower Pots Colour Koti": "flower pot colour koti_.png",
@@ -238,7 +238,9 @@ const head=`*New Order ${o.no} - ${SHOP.name}*\n\n*Customer details*\nName: ${o.
 const full=head+`*Order list*\n${lines.join("\n")}`+tail;
 return encodeURIComponent(full).length>5500?head+"Full order list is in the attached PDF."+tail:full}
 function openWA(num,text){const n=String(num).replace(/\D/g,"");if(n.length<10||/X/i.test(String(num))){showToast("WhatsApp number is not set yet.");return}
-const a=document.createElement("a");a.href=`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const url=isMobile?`whatsapp://send?phone=${n}&text=${encodeURIComponent(text)}`:`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;
+window.open(url,"_blank","noopener")}
 function saveFile(o){const u=URL.createObjectURL(o.blob),a=document.createElement("a");a.href=u;a.download=o.no+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 function showDone(o){$("done-no").textContent=o.no;$("done-total").textContent=formatPrice(o.total);
 $("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to send the order to the shop on WhatsApp.";
@@ -267,9 +269,7 @@ lastOrder=o;saveFile(o);
 cart.clear();renderCart();["cust-name","cust-mobile","cust-address"].forEach(k=>$(k).value="");payShot=null;$("pay-shot").value="";$("pay-preview").hidden=true;
 setCartOpen(false);showDone(o)}
 catch(err){showToast("Could not create the order PDF. Please try again.")}finally{btn.disabled=false;btn.innerHTML=btnHTML}});
-$("done-send").addEventListener("click",async()=>{if(!lastOrder)return;const o=lastOrder;
-if(!o.pdfUrl&&navigator.canShare&&navigator.canShare({files:[o.file]})){try{await navigator.share({files:[o.file],title:o.no,text:`Order ${o.no} - ${SHOP.name}`});return}catch(e){if(e&&e.name==="AbortError")return}}
-openWA(WHATSAPP_NUMBER,orderText(o))});
+$("done-send").addEventListener("click",()=>{if(!lastOrder)return;openWA(WHATSAPP_NUMBER,orderText(lastOrder))});
 $("done-dl").addEventListener("click",()=>lastOrder&&saveFile(lastOrder));
 $("done-close").addEventListener("click",()=>{$("order-done").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("order-done").hidden=true});
