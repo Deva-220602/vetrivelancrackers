@@ -1,5 +1,5 @@
 /* ===== SET YOUR CLIENT'S WHATSAPP NUMBER HERE (country code + number, digits only) e.g. "919876543210" ===== */
-const WHATSAPP_NUMBER="919345380071";
+const WHATSAPP_NUMBER="918015141504";
 const P={a:"10 pcs · 1 box",b:"5 pcs · 1 box",c:"1 box",d:"1 packet",e:"1 pc",f:"3 pcs · 1 box",g:"10 pcs",h:"3 pcs"};
 const catalog=[
 ["Combo packs","Ready-made mixes for every celebration.",["Children's Combo Pack|1 combo","Adult Combo Pack|1 combo","Family Combo Pack|1 combo","Morning Combo Pack|1 combo","Night Combo Pack|1 combo"]],
@@ -32,7 +32,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatPrice=a=>`₹${a.toLocaleString("en-IN")}`;
 const find=id=>products.find(p=>p.id===id);
 const IMAGES = {
-  "Chotta Bheem 5 Colour Fountain": "images/chotta-bheem-5-colour-fountain.webp",
+  
   "7cm Electric Sparklers": "7cm.electric.sparkles.png",
   "7cm Colour Sparklers": "7cm colour sparkles_.png",
   "10cm Colour Sparklers": "10cm colour sparkles_.png",
@@ -47,7 +47,7 @@ const IMAGES = {
   "Flower Pots Ashoka": "flower pot ashoka_.png",
   "Flower Pots Colour Koti": "flower pot colour koti_.png",
   "Ground Chakkar Big": "chakkar big.png",
-  "Ground Chakkar Special": "ground-chakkar-special.png",
+  "Ground Chakkar Special": "ground chakkar deluxe.png",
   "Ground Chakkar Deluxe": "ground chakkar deluxe.png",
   "Spinner Special Plastic": "spinner plastic special_.png",
   "Spinner Deluxe Plastic": "Spinner (plastic) deluxe_.jpg",
@@ -66,7 +66,7 @@ const IMAGES = {
   "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "4lakshmi deluxe_.jpg",
   "5\" Lakshmi": "5lakshmi _ lion_.jpg",
   "6\" Lakshmi": "6_ lakshmi _ arabian archer_.jpg",
-  "Bullet Bomb": "Hydro bomb.jpg bullet bomb replacement.jpg",
+  "Bullet Bomb": "Hydro bomb.jpg bullet bomb replace_.jpg",
   "Classic Bomb": "Classic bomb_.jpg",
   "Digital Bomb": "Digital bomb_.jpg",
   "¼ kg Paper Bomb": "1-4kg paper bomb.jpg",
@@ -81,9 +81,8 @@ const IMAGES = {
   "Money Bank Large": "money bank large_.png",
   "Moon Light": "moon light.png",
   "Ganga Jamuna": "Ganga jamuna_.jpg",
-  "4×4 Wheel": "4x4 wheel.png",
+  "4×4 Wheel": "4×4 Wheel.png",
   "Cylinder Smoke Bomb": "cylinder smoke bomb.jpg",
-  "Penta Sky Shots": "images/penta-sky-shots.webp",
   "2\" Aerial Fancy": "2inch 3pcs ariel sky shots_.png",
   "28 Giant": "28gaint_.jpg",
   "56 Giant": "56gaint_.jpg",
@@ -102,7 +101,7 @@ const IMAGES = {
   "5,000 Digital Wala": "5k digital lar.png",
   "Roll Cap Box 10 in 1 with Deluxe Gun": "10roll cap pkt with delux gun_.png",
   "Ring Cap 10 + 1 Deluxe Revolver Gun": "10 Ringcap pkts with revolver gun_.png",
-  "Whistle Missiles": "(Missile gun combo) 1missile pkt 5ring cap pkt 1 gun.png",
+  "Whistle Missiles": "(Missile gun combo) 1missile pkt 5ringcap 1gun_.png",
 
   // Extra images found in your folder (verify exact product names in your catalog array):
   "Rotating Sparklers": "rotating sparkles.jpg",
