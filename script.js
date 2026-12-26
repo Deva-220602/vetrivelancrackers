@@ -270,13 +270,13 @@ if(!viaServer)commitOrderNo(no);
 try{
   const fd=new FormData();
   fd.append("file",o.blob,o.no+".pdf");
-  fd.append("upload_preset",vetrivelan_orders
-  );
+  fd.append("upload_preset","vetrivelan_orders");
   fd.append("public_id",o.no);
-  const res=await fetch(`https://cloudinary.com{z2boqwe7}/raw/upload`,{method:"POST",body:fd});
+  const res=await fetch("https://cloudinary.com",{method:"POST",body:fd});
   const data=await res.json();
   if(data&&data.secure_url)o.pdfUrl=data.secure_url;
 }catch(e){}
+
 lastOrder=o;saveFile(o);
 cart.clear();renderCart();["cust-name","cust-mobile","cust-address"].forEach(k=>$(k).value="");payShot=null;$("pay-shot").value="";$("pay-preview").hidden=true;
 setCartOpen(false);showDone(o)}
