@@ -237,13 +237,8 @@ function orderText(o){const lines=o.items.map((it,i)=>`${i+1}. ${it.name} x ${it
 const head=`*New Order ${o.no} - ${SHOP.name}*\n\n*Customer details*\nName: ${o.name}\nMobile: +91 ${o.mobile}\nAddress: ${o.address}\n\n`,tail=`\n\nTotal items: ${o.count}\n*Total amount: ${formatPrice(o.total)}*${o.pdfUrl?`\n\n*Order PDF (with payment screenshot):*\n${o.pdfUrl}`:`\n\nOrder PDF (${o.no}.pdf) with the payment screenshot is attached.`}`;
 const full=head+`*Order list*\n${lines.join("\n")}`+tail;
 return encodeURIComponent(full).length>5500?head+"Full order list is in the attached PDF."+tail:full}
-function openWA(num,text){
-  const n=String(num).replace(/\D/g,"");
-  if(n.length<10||/X/i.test(String(num))){showToast("WhatsApp number is not set yet.");return}
-  const msg=encodeURIComponent(text);
-  window.location.href=`whatsapp://send?phone=${n}&text=${msg}`;
-}
-const a=document.createElement("a");a.href=`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
+function openWA(num,text){const n=String(num).replace(/\D/g,"");if(n.length<10||/X/i.test(String(num))){showToast("WhatsApp number is not set yet.");return}
+const a=document.createElement("a");a.href=`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function saveFile(o){const u=URL.createObjectURL(o.blob),a=document.createElement("a");a.href=u;a.download=o.no+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 function showDone(o){$("done-no").textContent=o.no;$("done-total").textContent=formatPrice(o.total);
 $("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to send the order to the shop on WhatsApp.";
