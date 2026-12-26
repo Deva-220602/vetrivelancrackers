@@ -31,83 +31,7 @@ const productGrid=$("products"),cartPanel=$("cart-panel"),overlay=$("overlay");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatPrice=a=>`₹${a.toLocaleString("en-IN")}`;
 const find=id=>products.find(p=>p.id===id);
-const IMAGES = {
-  
-  "7cm Electric Sparklers": "7cm.electric.sparkles.png",
-  "7cm Colour Sparklers": "7cm colour sparkles_.png",
-  "10cm Colour Sparklers": "10cm colour sparkles_.png",
-  "15cm Colour Sparklers": "15cm colour sparkles_.jpg",
-  "30cm Electric Sparklers": "30cm electric sparkles_.jpg",
-  "30cm Colour Sparklers": "30cm colour sparkles_.jpg",
-  "30cm Green Sparklers": "30cm green sparkles_.jpg",
-  "30cm Red Sparklers": "30cm red sparkles_.png",
-  "50cm Electric Sparklers": "50cm electric sparkles.png",
-  "Flower Pots Big": "Flower pot big_.jpg",
-  "Flower Pots Special": "flower pot special_.png",
-  "Flower Pots Ashoka": "flower pot ashoka_.png",
-  "Flower Pots Colour Koti": "flower pot colour koti_.png",
-  "Ground Chakkar Big": "chakkar big.png",
-  "Ground Chakkar Special": "ground chakkar deluxe.png",
-  "Ground Chakkar Deluxe": "ground chakkar deluxe.png",
-  "Spinner Special Plastic": "spinner plastic special_.png",
-  "Spinner Deluxe Plastic": "Spinner (plastic) deluxe_.jpg",
-  "Wire Chakkar": "wire chakkar.png",
-  "Tin Beer Fountain Crackling": "tinbeer fountain_.png",
-  "Bada Peacock": "bada peacock.png",
-  "Tri Colour Fountain": "tricolour fountain_.png",
-  "1½\" Twinkling Star Medium": "twinkling star.png",
-  "4\" Twinkling Star Deluxe": "twinkling star deluxe.png",
-  "Mercury Torch / Ultra Pencil": "ultra pencil .jpg",
-  "Red Bijili (100 pcs)": "bijili red 100pcs_.png",
-  "Stripped Bijili (100 pcs)": "stripped bijili 100pcs_.png",
-  "2¾\" Kurivi Crackers": "2 3_4 kuruvi.png",
-  "3½\" Medium Lakshmi": "3 1_2_lakshmi.jpg",
-  "4\" Lakshmi Crackers": "4lakshmi_.jpg",
-  "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "4lakshmi deluxe_.jpg",
-  "5\" Lakshmi": "5lakshmi _ lion_.jpg",
-  "6\" Lakshmi": "6_ lakshmi _ arabian archer_.jpg",
-  "Bullet Bomb": "Hydro bomb.jpg bullet bomb replace_.jpg",
-  "Classic Bomb": "Classic bomb_.jpg",
-  "Digital Bomb": "Digital bomb_.jpg",
-  "¼ kg Paper Bomb": "1-4kg paper bomb.jpg",
-  "½ kg Paper Bomb": "1-2 paper bomb.jpg",
-  "1 kg Paper Bomb": "1kg paper bomb.webp",
-  "Kit Kat / Tin Tin": "kitkat.jpg",
-  "Jee Boom Baa": "JEE BOOM BAA.jpg",
-  "Dancing Bambaram / Spinner": "bambaram spinner_.png",
-  "Helicopter": "drone, helicopter_.png",
-  "Photo Flash": "photo flash.jpg",
-  "Mega Siren": "mega siren_.png",
-  "Money Bank Large": "money bank large_.png",
-  "Moon Light": "moon light.png",
-  "Ganga Jamuna": "Ganga jamuna_.jpg",
-  "4×4 Wheel": "4×4 Wheel.png",
-  "Cylinder Smoke Bomb": "cylinder smoke bomb.jpg",
-  "2\" Aerial Fancy": "2inch 3pcs ariel sky shots_.png",
-  "28 Giant": "28gaint_.jpg",
-  "56 Giant": "56gaint_.jpg",
-  "50 Deluxe": "56deluxe_.jpg",
-  "100 Deluxe": "100 Deluxe.jpg",
-  "1,000 Wala Platinum": "1000wala (platinum).jpg",
-  "5,000 Wala Silver": "5k wala (silver).jpg",
-  "10,000 Wala Silver": "10k wala (silver).jpg",
-  "12 Shots Crackling (Rider)": "12shots crackling_.jpg",
-  "25 Shots Crackling (Rider)": "25shots crackling_.png",
-  "30 Shots Multicolour Branded": "30shots multi colour branded_.jpg",
-  "60 Shots Multicolour Branded": "60shots mulitcolour_.png",
-  "120 Shots Multicolour Branded": "120shots multi colour branded_.jpg",
-  "Colour Smoke (3 pcs)": "Colour smoke 3pcs_.jpg",
-  "Colour Smoke (5 pcs)": "Colour smoke.5pcs_",
-  "5,000 Digital Wala": "5k digital lar.png",
-  "Roll Cap Box 10 in 1 with Deluxe Gun": "10roll cap pkt with delux gun_.png",
-  "Ring Cap 10 + 1 Deluxe Revolver Gun": "10 Ringcap pkts with revolver gun_.png",
-  "Whistle Missiles": "(Missile gun combo) 1missile pkt 5ringcap 1gun_.png",
-
-  // Extra images found in your folder (verify exact product names in your catalog array):
-  "Rotating Sparklers": "rotating sparkles.jpg",
-  "Kung Fu One Piece": "kunfu one piece.png",
-  "Gold Rain": "gold rain.png"
-};
+const IMAGES={"Chotta Bheem 5 Colour Fountain": "images/chotta-bheem-5-colour-fountain.webp", "7cm Electric Sparklers": "images/7cm-electric-sparklers.webp", "7cm Colour Sparklers": "images/7cm-colour-sparklers.webp", "10cm Colour Sparklers": "images/10cm-colour-sparklers.webp", "15cm Colour Sparklers": "images/15cm-colour-sparklers.webp", "30cm Electric Sparklers": "images/30cm-electric-sparklers.webp", "30cm Colour Sparklers": "images/30cm-colour-sparklers.webp", "30cm Green Sparklers": "images/30cm-green-sparklers.webp", "30cm Red Sparklers": "images/30cm-red-sparklers.webp", "50cm Electric Sparklers": "images/50cm-electric-sparklers.webp", "Flower Pots Big": "images/flower-pots-big.webp", "Flower Pots Special": "images/flower-pots-special.webp", "Flower Pots Ashoka": "images/flower-pots-ashoka.webp", "Flower Pots Colour Koti": "images/flower-pots-colour-koti.webp", "Ground Chakkar Big": "images/ground-chakkar-big.webp", "Ground Chakkar Special": "images/ground-chakkar-special.webp", "Ground Chakkar Deluxe": "images/ground-chakkar-deluxe.webp", "Spinner Special Plastic": "images/spinner-special-plastic.webp", "Spinner Deluxe Plastic": "images/spinner-deluxe-plastic.webp", "Wire Chakkar": "images/wire-chakkar.webp", "Tin Beer Fountain Crackling": "images/tin-beer-fountain-crackling.webp", "Bada Peacock": "images/bada-peacock.webp", "Tri Colour Fountain": "images/tri-colour-fountain.webp", "1½\" Twinkling Star Medium": "images/1half-twinkling-star-medium.webp", "4\" Twinkling Star Deluxe": "images/4-twinkling-star-deluxe.webp", "Mercury Torch / Ultra Pencil": "images/mercury-torch-ultra-pencil.webp", "Red Bijili (100 pcs)": "images/red-bijili-100-pcs.webp", "Stripped Bijili (100 pcs)": "images/stripped-bijili-100-pcs.webp", "2¾\" Kurivi Crackers": "images/23-4-kurivi-crackers.webp", "3½\" Medium Lakshmi": "images/3half-medium-lakshmi.webp", "4\" Lakshmi Crackers": "images/4-lakshmi-crackers.webp", "4\" Lakshmi Deluxe / Joker / Gold Lakshmi": "images/4-lakshmi-deluxe-joker-gold-lakshmi.webp", "5\" Lakshmi": "images/5-lakshmi.webp", "6\" Lakshmi": "images/6-lakshmi.webp", "Bullet Bomb": "images/bullet-bomb.webp", "Classic Bomb": "images/classic-bomb.webp", "Digital Bomb": "images/digital-bomb.webp", "¼ kg Paper Bomb": "images/quarter-kg-paper-bomb.webp", "½ kg Paper Bomb": "images/half-kg-paper-bomb.webp", "1 kg Paper Bomb": "images/1-kg-paper-bomb.webp", "Kit Kat / Tin Tin": "images/kit-kat-tin-tin.webp", "Jee Boom Baa": "images/jee-boom-baa.webp", "Dancing Bambaram / Spinner": "images/dancing-bambaram-spinner.webp", "Helicopter": "images/helicopter.webp", "Photo Flash": "images/photo-flash.webp", "Mega Siren": "images/mega-siren.webp", "Money Bank Large": "images/money-bank-large.webp", "Moon Light": "images/moon-light.webp", "Ganga Jamuna": "images/ganga-jamuna.webp", "4×4 Wheel": "images/4x4-wheel.webp", "Cylinder Smoke Bomb": "images/cylinder-smoke-bomb.webp", "Penta Sky Shots": "images/penta-sky-shots.webp", "2\" Aerial Fancy": "images/2-aerial-fancy.webp", "28 Giant": "images/28-giant.webp", "56 Giant": "images/56-giant.webp", "50 Deluxe": "images/50-deluxe.webp", "100 Deluxe": "images/100-deluxe.webp", "1,000 Wala Platinum": "images/1-000-wala-platinum.webp", "5,000 Wala Silver": "images/5-000-wala-silver.webp", "10,000 Wala Silver": "images/10-000-wala-silver.webp", "12 Shots Crackling (Rider)": "images/12-shots-crackling-rider.webp", "25 Shots Crackling (Rider)": "images/25-shots-crackling-rider.webp", "30 Shots Multicolour Branded": "images/30-shots-multicolour-branded.webp", "60 Shots Multicolour Branded": "images/60-shots-multicolour-branded.webp", "120 Shots Multicolour Branded": "images/120-shots-multicolour-branded.webp", "Colour Smoke (3 pcs)": "images/colour-smoke-3-pcs.webp", "Colour Smoke (5 pcs)": "images/colour-smoke-5-pcs.webp", "5,000 Digital Wala": "images/5-000-digital-wala.webp", "Roll Cap Box 10 in 1 with Deluxe Gun": "images/roll-cap-box-10-in-1-with-deluxe-gun.webp", "Ring Cap 10 + 1 Deluxe Revolver Gun": "images/ring-cap-10-1-deluxe-revolver-gun.webp", "Whistle Missiles": "images/whistle-missiles.webp"};
 products.forEach(p=>{if(IMAGES[p.name])p.img=IMAGES[p.name]});
 const ray=(cx,cy,r1,r2,n,col,w=2.5)=>Array.from({length:n},(_,i)=>{const a=Math.PI*2*i/n;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}).join("");
 const st=(x,y,r,col)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="${col}"/>`;
@@ -240,7 +164,7 @@ function openWA(num,text){const n=String(num).replace(/\D/g,"");if(n.length<10||
 const a=document.createElement("a");a.href=`https://wa.me/${n}?text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function saveFile(o){const u=URL.createObjectURL(o.blob),a=document.createElement("a");a.href=u;a.download=o.no+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 function showDone(o){$("done-no").textContent=o.no;$("done-total").textContent=formatPrice(o.total);
-$("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to send the order to the shop on WhatsApp.";
+$("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to open the shop's WhatsApp chat, then attach the PDF as shown below.";
 const tip=$("done-tip");tip.hidden=!!o.pdfUrl;tip.innerHTML=`In WhatsApp, tap the paperclip, choose <b>Document</b> and select <b>${o.no}.pdf</b>, then press Send.`;
 $("order-done").hidden=false}
 $("share-order").addEventListener("click",async()=>{
@@ -266,9 +190,7 @@ lastOrder=o;saveFile(o);
 cart.clear();renderCart();["cust-name","cust-mobile","cust-address"].forEach(k=>$(k).value="");payShot=null;$("pay-shot").value="";$("pay-preview").hidden=true;
 setCartOpen(false);showDone(o)}
 catch(err){showToast("Could not create the order PDF. Please try again.")}finally{btn.disabled=false;btn.innerHTML=btnHTML}});
-$("done-send").addEventListener("click",async()=>{if(!lastOrder)return;const o=lastOrder;
-if(!o.pdfUrl&&navigator.canShare&&navigator.canShare({files:[o.file]})){try{await navigator.share({files:[o.file],title:o.no,text:`Order ${o.no} - ${SHOP.name}`});return}catch(e){if(e&&e.name==="AbortError")return}}
-openWA(WHATSAPP_NUMBER,orderText(o))});
+$("done-send").addEventListener("click",()=>{if(lastOrder)openWA(WHATSAPP_NUMBER,orderText(lastOrder))});
 $("done-dl").addEventListener("click",()=>lastOrder&&saveFile(lastOrder));
 $("done-close").addEventListener("click",()=>{$("order-done").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("order-done").hidden=true});
