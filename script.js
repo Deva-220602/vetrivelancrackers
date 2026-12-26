@@ -243,7 +243,7 @@ function openWA(num,text){
   const msg=encodeURIComponent(text);
   window.location.href=`whatsapp://send?phone=${n}&text=${msg}`;
 }
-const a=document.createElement("a");a.href=`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const a=document.createElement("a");a.href=`https://whatsapp.com{n}&text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
 function saveFile(o){const u=URL.createObjectURL(o.blob),a=document.createElement("a");a.href=u;a.download=o.no+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 function showDone(o){$("done-no").textContent=o.no;$("done-total").textContent=formatPrice(o.total);
 $("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to send the order to the shop on WhatsApp.";
