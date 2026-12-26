@@ -270,7 +270,8 @@ if(!viaServer)commitOrderNo(no);
 try{
   const fd=new FormData();
   fd.append("file",o.blob,o.no+".pdf");
-  fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+  fd.append("upload_preset",vetrivelan_orders
+  );
   fd.append("public_id",o.no);
   const res=await fetch(`https://cloudinary.com{z2boqwe7}/raw/upload`,{method:"POST",body:fd});
   const data=await res.json();
