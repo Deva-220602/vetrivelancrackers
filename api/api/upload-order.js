@@ -33,6 +33,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ url: blob.url });
   } catch (e) {
     console.error('upload-order failed', e);
-    return res.status(500).json({ error: 'Could not save the PDF' });
+    return res.status(500).json({ error: 'Could not save the PDF', detail: String((e && e.message) || e).slice(0, 200) });
   }
 }

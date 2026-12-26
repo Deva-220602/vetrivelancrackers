@@ -45,6 +45,6 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Busy, please try again' });
   } catch (e) {
     console.error('reserve-order failed', e);
-    return res.status(500).json({ error: 'Could not reserve an order number' });
+    return res.status(500).json({ error: 'Could not reserve an order number', detail: String((e && e.message) || e).slice(0, 200) });
   }
 }
