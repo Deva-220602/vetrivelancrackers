@@ -272,7 +272,7 @@ try{
   fd.append("file",o.blob,o.no+".pdf");
   fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
   fd.append("public_id",o.no);
-  const res=await fetch(`https://cloudinary.com{CLOUDINARY_CLOUD_NAME}/raw/upload`,{method:"POST",body:fd});
+  const res=await fetch(`https://cloudinary.com{z2boqwe7}/raw/upload`,{method:"POST",body:fd});
   const data=await res.json();
   if(data&&data.secure_url)o.pdfUrl=data.secure_url;
 }catch(e){}
