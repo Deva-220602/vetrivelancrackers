@@ -246,6 +246,8 @@ function showDone(o){$("done-no").textContent=o.no;$("done-total").textContent=f
 $("done-help").textContent=o.pdfUrl?"Your order is ready. Tap the green button. WhatsApp opens with your order list, total and PDF link already written. Just press Send.":"Your order PDF has been saved on your device. Tap the green button to send the order to the shop on WhatsApp.";
 const tip=$("done-tip");tip.hidden=!!o.pdfUrl;tip.innerHTML=`In WhatsApp, tap the paperclip, choose <b>Document</b> and select <b>${o.no}.pdf</b>, then press Send.`;
 $("order-done").hidden=false}
+const CLOUDINARY_CLOUD_NAME = "z2boqwe7";
+const CLOUDINARY_UPLOAD_PRESET = "vetrivelan_orders";
 $("share-order").addEventListener("click",async()=>{
 if(!cart.size){showToast("Your bag is empty. Add some crackers first.");return}
 const name=$("cust-name").value.trim(),address=$("cust-address").value.trim();
@@ -264,7 +266,16 @@ try{const j=await postJSON(API.reserve,{year:orderYear()},9000);if(j&&/^VVC\d{7,
 if(!no)no=peekOrderNo();
 const o={no,date:new Date(),name,mobile,address,items,total:items.reduce((s,i)=>s+i.total,0),count:items.reduce((s,i)=>s+i.qty,0),shot:payShot};
 const doc=buildPDF(o);o.blob=doc.output("blob");o.file=new File([o.blob],o.no+".pdf",{type:"application/pdf"});
-if(viaServer){try{const j=await postJSON(API.upload,{orderNo:no,pdf:doc.output("datauristring").split("base64,")[1]},30000);if(j&&j.url)o.pdfUrl=j.url}catch(e){}}else commitOrderNo(no);
+if(!viaServer)commitOrderNo(no);
+try{
+  const fd=new FormData();
+  fd.append("file",o.blob,o.no+".pdf");
+  fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+  fd.append("public_id",o.no);
+  const res=await fetch(`https://cloudinary.com{CLOUDINARY_CLOUD_NAME}/raw/upload`,{method:"POST",body:fd});
+  const data=await res.json();
+  if(data&&data.secure_url)o.pdfUrl=data.secure_url;
+}catch(e){}
 lastOrder=o;saveFile(o);
 cart.clear();renderCart();["cust-name","cust-mobile","cust-address"].forEach(k=>$(k).value="");payShot=null;$("pay-shot").value="";$("pay-preview").hidden=true;
 setCartOpen(false);showDone(o)}
