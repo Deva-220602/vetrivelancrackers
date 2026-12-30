@@ -34,7 +34,6 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatPrice=a=>`₹${a.toLocaleString("en-IN")}`;
 const find=id=>products.find(p=>p.id===id);
 const IMAGES = {
-  
   "7cm Electric Sparklers": "7cm.electric.sparkles.png",
   "7cm Colour Sparklers": "7cm colour sparkles_.png",
   "10cm Colour Sparklers": "10cm colour sparkles_.png",
@@ -110,6 +109,7 @@ const IMAGES = {
   "Kung Fu One Piece": "kunfu one piece.png",
   "Gold Rain": "gold rain.png"
 };
+products.forEach(p => { if (IMAGES[p.name]) p.img = IMAGES[p.name]; }); 
 const ray=(cx,cy,r1,r2,n,col,w=2.5)=>Array.from({length:n},(_,i)=>{const a=Math.PI*2*i/n;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}).join("");
 const st=(x,y,r,col)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="${col}"/>`;
 const G="#f5cd4c",D="#2a2b26",BR="#7a5230";
