@@ -23,11 +23,9 @@
 <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping cart">Bag <span class="cart-count" id="cart-count">0</span></button>
 </nav>
 </header>
-<div class="trust-row" aria-label="Store highlights"><div class="trust-inner">
-<div class="trust-item reveal"><span class="trust-icon" aria-hidden="true">✦</span> Curated festive picks</div>
-<div class="trust-item reveal" style="transition-delay:.1s"><span class="trust-icon" aria-hidden="true">✓</span> Quality checked</div>
-<div class="trust-item reveal" style="transition-delay:.2s"><span class="trust-icon" aria-hidden="true">♧</span> Helpful ordering support</div>
-<div class="trust-item reveal" style="transition-delay:.3s"><span class="trust-icon" aria-hidden="true">◎</span> Celebrate responsibly</div>
+<div class="trust-row social-row" aria-label="Follow Vetrivelan Crackers"><div class="trust-inner">
+<a class="social-link" href="https://youtube.com/@vetrivelancrackers?si=z6yDBtHV247ptoFO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5.5 3L10 15z" fill="#fff"/></svg><span>Vetrivelan crackers</span></a>
+<a class="social-link" href="https://www.instagram.com/vetrivelan_crackers_official?utm_source=qr&amp;avpt=dHpjNXgwdTI4M3Fv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg><span>vetrivelan_crackers_official</span></a>
 </div></div>
 <main>
 <section class="shop-section" id="shop" aria-labelledby="shop-title">
@@ -36,7 +34,7 @@
 <label class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="search" type="search" placeholder="Find a favourite..." aria-label="Search crackers"></label>
 </div>
 <div class="filters reveal" id="filters" aria-label="Filter products"></div>
-<div class="order-bar" id="order-bar"><div class="ob-stats"><span>Items: <b id="ob-items">0</b></span><span>Total: <b id="ob-total">₹0</b></span></div><div class="ob-actions"><button class="ob-clear" id="ob-clear" type="button">🗑 Clear all</button><button class="ob-share" id="ob-share" type="button">Checkout</button></div></div>
+<div class="order-bar" id="order-bar"><div class="ob-stats"><span>Items: <b id="ob-items">0</b></span><span>Items total: <b id="ob-total">₹0</b></span></div><div class="ob-actions"><button class="ob-clear" id="ob-clear" type="button">🗑 Clear all</button><button class="ob-share" id="ob-share" type="button">Checkout</button></div></div>
 <div class="table-wrap"><table class="crackers-table"><thead><tr><th class="c-no">S.No</th><th>Image</th><th>Product Name</th><th>Content</th><th>Amount</th><th>Quantity</th><th>Sub-total</th></tr></thead><tbody id="products" aria-live="polite"></tbody></table></div>
 </section>
 <section class="band" id="about" aria-labelledby="about-title">
@@ -70,7 +68,7 @@
 <div class="band-head reveal"><div class="section-kicker">Good to know</div><h2 id="faq-title">Questions, answered</h2></div>
 <div class="faq reveal">
 <details><summary>How do I place an order?</summary><p>Use + and − to choose your quantities, open the bag, enter your name, mobile number and address, pay by Google Pay and upload the payment screenshot. You then get an order PDF to send to us on WhatsApp.</p></details>
-<details><summary>Are the prices final?</summary><p>The total shown is an estimate. Availability and the final amount are confirmed when you share your order.</p></details>
+<details><summary>Are the prices final?</summary><p>The total shown is an estimate. A 3% packaging charge is added to the bill. Availability and the final amount are confirmed when you share your order.</p></details>
 <details><summary>Can I get a custom gift pack?</summary><p>Tell us what you have in mind when you share your order and we will help you put it together.</p></details>
 <details><summary>Do you deliver?</summary><p>Share your order and we will confirm delivery details for your area.</p></details>
 <details><summary>What are the safety basics?</summary><p>Light crackers outdoors in an open area, keep a safe distance, follow the instructions on each product, keep water nearby, and always have an adult supervise. Please check your local rules too.</p></details>
@@ -80,7 +78,7 @@
 <div class="contact-grid">
 <div class="contact-card reveal"><span class="feat-icon" aria-hidden="true">⌂</span><h3>Visit us</h3><p>No.143, Ammapet Main Road,<br>Salem - 636001</p><p><a class="mail" href="mailto:vetrivelancrackers@gmail.com">vetrivelancrackers@gmail.com</a></p></div>
 <div class="contact-card reveal" style="transition-delay:.1s"><span class="feat-icon" aria-hidden="true">₹</span><h3>Google Pay</h3><p class="gpay">Gpay: 8015141504</p></div>
-<div class="contact-card qr-card reveal" style="transition-delay:.2s"><span class="feat-icon" aria-hidden="true">▣</span><h3>Scan to pay</h3><img class="qr" src="qr code.jpeg" alt="Google Pay QR code for payment" loading="lazy"><p>Scan with any UPI app. Tap the code to enlarge.</p></div>
+<div class="contact-card qr-card reveal" style="transition-delay:.2s"><span class="feat-icon" aria-hidden="true">▣</span><h3>Scan to pay</h3><img class="qr" src="images/payment-qr.jpg" alt="Google Pay QR code for payment" loading="lazy"><p>Scan with any UPI app. Tap the code to enlarge.</p></div>
 </div></section>
 <section class="band" id="terms" aria-labelledby="terms-title">
 <div class="band-head reveal"><div class="section-kicker">Please read</div><h2 id="terms-title">Terms &amp; Conditions</h2></div>
@@ -129,9 +127,10 @@
 <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
 <div class="cart-head"><h2 id="cart-title">Your celebration bag</h2><button class="icon-button" id="close-cart" type="button" aria-label="Close shopping cart">&#215;</button></div>
 <div class="cart-items" id="cart-items"></div>
-<div class="cart-bottom"><div class="cart-total" id="cart-total-row"><span>Estimated total</span><span id="cart-total">₹0</span></div><div class="order-form"><div class="of-title">Your details</div>
+<div class="cart-bottom"><div class="bill"><div class="bill-row"><span>Items total</span><span id="bill-sub">₹0</span></div><div class="bill-row"><span>Packaging charge (3%)</span><span id="bill-pack">₹0</span></div></div><div class="cart-total" id="cart-total-row"><span>Total to pay</span><span id="cart-total">₹0</span></div><div class="order-form"><div class="of-title">Your details</div>
 <label>Your name<input id="cust-name" type="text" autocomplete="name" placeholder="Full name"></label><small class="err" id="err-name"></small>
 <label>Mobile number<input id="cust-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"></label><small class="err" id="err-mobile"></small>
+<label>Email address<input id="cust-email" type="email" autocomplete="email" placeholder="you@example.com"></label><small class="err" id="err-email"></small>
 <label>Delivery address<textarea id="cust-address" rows="3" autocomplete="street-address" placeholder="House no, street, area, town, district, pincode"></textarea></label><small class="err" id="err-address"></small></div>
 <div class="pay-box"><div class="of-title">Payment</div><p class="pay-line">Pay <b id="pay-amount">₹0</b> by Google Pay to <b>8015141504</b> or scan this QR, then upload your payment screenshot.</p><img class="qr qr-mini" id="drawer-qr" alt="Payment QR code. Tap to enlarge" loading="lazy"><label class="file-pick">Payment screenshot <span class="req">(required)</span><input id="pay-shot" type="file" accept="image/*"></label><img class="pay-preview" id="pay-preview" alt="Payment screenshot preview" hidden><small class="err" id="err-pay"></small></div>
 <button class="share-button" id="share-order" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .500l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.600-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.700-.100 1.300z"/></svg> Place order &amp; get PDF</button><p class="share-note">You get an order PDF with your order number. Then send it to us on WhatsApp.</p></div>
